@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Happy Birthday Khala</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;900&family=Sacramento&family=Rajdhani:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESET & CORE --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background-color: #050505;
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* --- BACKGROUND STRIPS --- */
+        .strips {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            overflow: hidden;
+            z-index: -2;
+        }
+        .strip {
+            position: absolute;
+            bottom: -100px;
+            width: 2px;
+            background: white;
+            opacity: 0.5;
+            animation: rise 5s infinite ease-in;
+            box-shadow: 0 0 10px white;
+        }
+        .strip:nth-child(1) { left: 10%; height: 100px; animation-duration: 4s; background: #ff0055; box-shadow: 0 0 15px #ff0055; }
+        .strip:nth-child(2) { left: 25%; height: 150px; animation-duration: 6s; animation-delay: 1s; background: #00e5ff; box-shadow: 0 0 15px #00e5ff; }
+        .strip:nth-child(3) { left: 50%; height: 80px;  animation-duration: 3s; animation-delay: 2s; background: #ffe600; box-shadow: 0 0 15px #ffe600; }
+        .strip:nth-child(4) { left: 75%; height: 120px; animation-duration: 5s; animation-delay: 0.5s; background: #aa00ff; box-shadow: 0 0 15px #aa00ff; }
+        .strip:nth-child(5) { left: 90%; height: 200px; animation-duration: 7s; background: #00ff66; box-shadow: 0 0 15px #00ff66; }
+
+        @keyframes rise {
+            0% { transform: translateY(0) scaleY(1); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-120vh) scaleY(2); opacity: 0; }
+        }
+
+        /* --- INTRO SCREEN --- */
+        #intro-layer {
+            position: absolute;
+            z-index: 50;
+            text-align: center;
+            width: 100%;
+            transition: opacity 0.8s ease-out;
+        }
+        
+        .scan-line {
+            width: 100%;
+            height: 2px;
+            background: #00e5ff;
+            position: absolute;
+            top: 0;
+            animation: scan 2s linear infinite;
+            box-shadow: 0 0 10px #00e5ff;
+        }
+        @keyframes scan { 0% {top:0} 100% {top:100%} }
+
+        .btn-open {
+            background: rgba(0,0,0,0.6);
+            border: 2px solid #00e5ff;
+            color: #00e5ff;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            font-family: 'Orbitron', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            backdrop-filter: blur(5px);
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* --- MAIN CARD --- */
+        #main-card {
+            display: none;
+            width: 90%;
+            max-width: 450px;
+            background: rgba(16, 16, 24, 0.9); /* Slightly darker for better contrast */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            animation: zoomIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.5) translateY(50px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        /* --- NEON CAKE GRAPHIC --- */
+        .cake-container {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 15px auto;
+            position: relative;
+        }
+        .neon-cake {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 5px #ff0055);
+        }
+        .flame {
+            animation: flicker 1s infinite alternate;
+            transform-origin: center bottom;
+        }
+        @keyframes flicker {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .role-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff0055, #ff5e00);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            line-height: 1.1;
+            margin-bottom: 5px;
+            background: linear-gradient(to right, #fff, #00e5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-family: 'Sacramento', cursive;
+            font-size: 2.8rem;
+            color: #ff0055;
+            text-shadow: 0 0 10px rgba(255, 0, 85, 0.5);
+            margin: 0px 0 10px 0;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            color: #ddd;
+            font-weight: 300;
+            font-style: italic;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 15px;
+        }
+
+        /* --- DUAS SECTION --- */
+        .dua-box {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-left: 3px solid #00e5ff;
+        }
+
+        .dua-text {
+            font-size: 0.95rem; 
+            color: #eee; 
+            margin-bottom: 10px; 
+            line-height: 1.5;
+        }
+
+        /* --- HIGHLIGHTED LINK --- */
+        .dev-link-box {
+            background: rgba(0, 229, 255, 0.05);
+            border: 1px solid #00e5ff;
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 10px;
+            transition: transform 0.2s;
+        }
+        
+        .dev-link-box:active { transform: scale(0.98); }
+
+        .dev-label {
+            font-size: 0.6rem;
+            color: #00e5ff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .site-link {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .site-link span {
+            background: #00e5ff;
+            color: black;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+
+        #fireworks {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="strips">
+        <div class="strip"></div>
+        <div class="strip"></div>
+        <div class="strip"></div>
+        <div class="strip"></div>
+        <div class="strip"></div>
+    </div>
+
+    <canvas id="fireworks"></canvas>
+
+    <div id="intro-layer">
+        <div class="scan-line"></div>
+        <h3 style="margin-bottom: 20px; letter-spacing: 3px; font-size: 0.9rem; color: #aaa;">SECURE CHANNEL ESTABLISHED</h3>
+        <button class="btn-open" onclick="startCelebration()">Unlock Surprise</button>
+    </div>
+
+    <div id="main-card">
+        
+        <div class="cake-container">
+            <svg class="neon-cake" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="70" width="60" height="20" rx="2" stroke="#00e5ff" stroke-width="2" />
+                <path d="M20 70 Q 50 80 80 70" stroke="#00e5ff" stroke-width="2" fill="none" />
+                <rect x="25" y="50" width="50" height="20" rx="2" stroke="#ff0055" stroke-width="2" />
+                <path d="M25 50 Q 50 60 75 50" stroke="#ff0055" stroke-width="2" fill="none" />
+                <path d="M25 55 Q 35 65 45 55 T 65 55 T 75 55" stroke="#ff0055" stroke-width="2" fill="none" opacity="0.7"/>
+                <line x1="35" y1="50" x2="35" y2="35" stroke="#ffe600" stroke-width="2"/>
+                <line x1="50" y1="50" x2="50" y2="30" stroke="#ffe600" stroke-width="2"/>
+                <line x1="65" y1="50" x2="65" y2="35" stroke="#ffe600" stroke-width="2"/>
+                <ellipse class="flame" cx="35" cy="30" rx="2" ry="4" fill="#ffe600" />
+                <ellipse class="flame" cx="50" cy="25" rx="2" ry="4" fill="#ffe600" style="animation-delay: 0.2s"/>
+                <ellipse class="flame" cx="65" cy="30" rx="2" ry="4" fill="#ffe600" style="animation-delay: 0.4s"/>
+            </svg>
+        </div>
+
+        <div class="role-badge">VIP ACCESS</div>
+        <h1>HAPPY BIRTHDAY</h1>
+        <h2>Naila Naz</h2>
+        <p class="tagline">"Har dil aziz khala nelooooo"</p>
+
+        <div class="dua-box">
+            <p class="dua-text">May Allah bless you with the best of health, wealth, and endless happiness. Ameen.</p>
+            <p class="dua-text">May every moment of your life be filled with Barakah and joy, and may all your sweet dreams come true!</p>
+        </div>
+
+        <div class="dev-link-box">
+            <span class="dev-label">Designed & Engineered by</span>
+            <a href="https://muhammadwaleed.site" class="site-link" target="_blank">
+                <span>W</span> muhammadwaleed.site
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function startCelebration() {
+            const intro = document.getElementById('intro-layer');
+            const main = document.getElementById('main-card');
+            
+            intro.style.opacity = 0;
+            
+            setTimeout(() => {
+                intro.style.display = 'none';
+                main.style.display = 'block';
+                loop();
+                for(let i=0; i<8; i++) {
+                    setTimeout(createRandomFirework, i * 200);
+                }
+            }, 800);
+        }
+
+        // --- FIREWORKS ENGINE ---
+        const canvas = document.getElementById('fireworks');
+        const ctx = canvas.getContext('2d');
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        
+        window.addEventListener('resize', () => {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        });
+        canvas.width = width;
+        canvas.height = height;
+
+        const particles = [];
+        const colors = ['#ff0055', '#00e5ff', '#ffe600', '#aa00ff', '#ffffff'];
+
+        function createRandomFirework() {
+            const x = Math.random() * width;
+            const y = height;
+            const targetY = height * 0.15 + Math.random() * (height * 0.35); // Higher explosion for Mobile
+            createExplosion(x, targetY);
+        }
+
+        function createExplosion(x, y) {
+            const particleCount = 120; 
+            for (let i = 0; i < particleCount; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 5 + 2;
+                particles.push({
+                    x: x, y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1, decay: Math.random() * 0.02 + 0.015
+                });
+            }
+        }
+
+        function loop() {
+            requestAnimationFrame(loop);
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+            ctx.fillRect(0, 0, width, height);
+            ctx.globalCompositeOperation = 'lighter';
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                let p = particles[i];
+                p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.alpha -= p.decay;
+                if (p.alpha <= 0) particles.splice(i, 1);
+                else {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fill();
+                }
+            }
+            if (Math.random() < 0.04) createRandomFirework();
+        }
+    </script>
+</body>
+</html>
